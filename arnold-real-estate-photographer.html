@@ -152,6 +152,11 @@
     .nav-toggle.open .nav-toggle-bar:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
     .nav-toggle.open .nav-toggle-bar:nth-child(2) { opacity: 0; width: 0; }
     .nav-toggle.open .nav-toggle-bar:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .nav-toggle { position: relative; }
+    .nav-toggle-river { position: absolute; top: 50%; left: 50%; width: 30px; height: auto; transform: translate(-50%, -50%); transition: opacity 0.3s ease; pointer-events: none; }
+    .nav-toggle-bar { opacity: 0; }
+    .nav-toggle.open .nav-toggle-bar:nth-child(1), .nav-toggle.open .nav-toggle-bar:nth-child(3) { opacity: 1; }
+    .nav-toggle.open .nav-toggle-river { opacity: 0; }
 
     /* MOBILE NAV PANEL */
     .mobile-nav {
@@ -467,6 +472,7 @@
       <a href="https://portal.powderrivermedia.com/" class="nav-cta">Book a Shoot</a>
     </div>
     <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation" aria-expanded="false">
+      <svg class="nav-toggle-river" viewBox="2 15.65 36 16" fill="none" aria-hidden="true" focusable="false"><line x1="4" y1="18" x2="36" y2="18" stroke="#FAFAF8" stroke-width="1.8" stroke-linecap="square"/><path d="M4 26 Q12 20 20 26 Q28 32 36 26" stroke="#3ABFBF" stroke-width="2.4" fill="none" stroke-linecap="square"/></svg>
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
       <span class="nav-toggle-bar"></span>
