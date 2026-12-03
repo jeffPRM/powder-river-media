@@ -489,10 +489,10 @@
       .footer-nav { justify-content: center; }
       .footer-affil { flex-direction: column; align-items: center; gap: 28px; }
     }
-      /* menu X: same thickness as the wave icon line (1.8 units at 46px = 2.3px) */
+      /* menu open state: a single slash, same thickness as the wave icon line (1.8 units at 46px = 2.3px) */
     .nav-toggle-bar { height: 2.3px; }
-    .nav-toggle.open .nav-toggle-bar:nth-child(1) { transform: translateY(7.3px) rotate(45deg); }
-    .nav-toggle.open .nav-toggle-bar:nth-child(3) { transform: translateY(-7.3px) rotate(-45deg); }
+    .nav-toggle.open .nav-toggle-bar:nth-child(1), .nav-toggle.open .nav-toggle-bar:nth-child(3) { opacity: 0; transform: none; }
+    .nav-toggle.open .nav-toggle-bar:nth-child(2) { opacity: 1; width: 28px; transform: rotate(-45deg); }
   </style>
 </head>
 <body>
