@@ -231,107 +231,61 @@
       max-width: 540px; margin: 0 auto;
     }
 
-    /* SERVICE STRIP */
-    #service-strip {
-      background: var(--bgalt);
-      border-bottom: 1px solid var(--lt);
-    }
-    .strip-inner {
-      display: flex; justify-content: center; max-width: 1080px; margin: 0 auto;
-    }
-    .svc-item {
-      display: flex; flex-direction: column; align-items: center; gap: 11px;
-      padding: 36px 44px; border-right: 1px solid var(--lt); flex: 1;
-      min-width: 130px; transition: background 0.25s; text-decoration: none;
-    }
-    .svc-item:first-child { border-left: 1px solid var(--lt); }
-    .svc-item:hover { background: var(--bg); }
-    .svc-item:hover .svc-icon { color: var(--aqua); filter: drop-shadow(0 0 6px rgba(58,191,191,0.4)); }
-    .svc-item:hover .svc-name { color: var(--aqua); }
-    .svc-icon { color: var(--gold); transition: color 0.3s; }
-    .svc-name {
-      font-family: var(--fb); font-size: 10px; font-weight: 600;
-      letter-spacing: .18em; text-transform: uppercase; color: var(--mid);
-      transition: color 0.3s;
-    }
-
-    /* SERVICES LIST */
-    #services-list { padding: 100px 56px; }
-    .services-list-inner { max-width: 1100px; margin: 0 auto; }
-
-    .service-block {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      border-top: 1px solid var(--lt);
-      padding: 72px 0;
-    }
-    .service-block:last-child { border-bottom: 1px solid var(--lt); }
-
-    .service-left { padding-right: 80px; }
-    .service-num {
-      font-family: var(--fb); font-size: 10px; font-weight: 600;
-      letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
-      margin-bottom: 18px; display: block;
-    }
-    .service-title {
-      font-family: var(--cs); font-size: clamp(28px, 3vw, 42px); font-weight: 600;
-      letter-spacing: .04em; line-height: 1.15; color: var(--ink);
-      margin-bottom: 16px;
-    }
-    .service-title a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.25s, border-color 0.25s; }
+        /* SERVICES LIST (redesign, Dec 2026) */
+    #services-list { padding: 0; overflow: hidden; }
+    .service-block { --gap: 88px; position: relative; display: grid; grid-template-columns: minmax(0,7fr) minmax(0,5fr); gap: var(--gap); align-items: center; max-width: 1180px; margin: 0 auto; padding: 104px 56px 112px; border: 0; }
+    .service-block.flip { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+    .service-block.flip .service-media { order: 2; }
+    .service-block { background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+    .service-media { position: relative; }
+    .frame { position: relative; aspect-ratio: 3/2; }
+    .frame::before { content: ""; position: absolute; inset: 0; border: 1px solid var(--aqua); transform: translate(18px,18px); opacity: .85; }
+    .flip .frame::before { transform: translate(-18px,18px); }
+    .media-img, .ba-slider, .ph { position: relative; z-index: 1; width: 100%; height: 100%; }
+    .media-img { object-fit: cover; background: var(--bgalt); }
+    .media-img.contain { object-fit: contain; background: var(--bg); border: 1px solid var(--lt); }
+    .ph { display: flex; align-items: center; justify-content: center; background: var(--dark); border: 1px solid rgba(201,184,130,.35); }
+    .ph span { font-family: var(--fb); font-size: 10px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; color: rgba(201,184,130,.7); }
+    .chip { position: absolute; z-index: 3; left: -1px; bottom: -1px; transform: translateY(50%); display: inline-flex; align-items: center; gap: 10px; background: var(--dark); padding: 13px 20px; border-left: 3px solid var(--aqua); box-shadow: 0 8px 24px rgba(29,43,46,.22); }
+    .flip .chip { left: auto; right: -1px; }
+    .chip-l { font-family: var(--fb); font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(250,250,248,.45); }
+    .chip-v { font-family: var(--fb); font-size: 13px; font-weight: 500; letter-spacing: .04em; color: #FAFAF8; }
+    .service-text { position: relative; }
+    .service-title { font-family: var(--cs); font-size: clamp(30px,3.2vw,44px); font-weight: 600; letter-spacing: .04em; line-height: 1.12; color: var(--ink); margin-bottom: 18px; }
+    .service-title a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; transition: color .25s, border-color .25s; }
     .service-title a:hover { color: var(--aqua); border-color: var(--aqua); }
-    .service-tagline {
-      font-family: var(--fb); font-size: 15px; font-weight: 400;
-      line-height: 1.7; color: var(--mid); margin-bottom: 0;
-    }
-
-    .service-photo { display: block; width: 100%; height: auto; margin-top: 28px; }
-    .ba-slider { position: relative; margin-top: 28px; aspect-ratio: 800 / 537; overflow: hidden; --pos: 0%; }
-    .ba-slider picture, .ba-slider .ba-img { display: block; width: 100%; height: 100%; }
-    .ba-slider .ba-img { object-fit: cover; }
+    .service-tagline { font-family: var(--fb); font-size: 17px; font-weight: 400; line-height: 1.55; color: var(--ink); margin-bottom: 18px; }
+    .service-body { font-family: var(--fb); font-size: 15px; font-weight: 300; line-height: 1.85; color: var(--mid); margin-bottom: 26px; }
+    .service-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 30px; }
+    .service-tags li { font-family: var(--fb); font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mid); padding: 2px 0; }
+    .service-more { display: inline-block; font-family: var(--fb); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 3px; transition: color .25s, border-color .25s; }
+    .service-more:hover { color: var(--aqua); border-color: var(--aqua); }
+    .ba-slider { overflow: hidden; --pos: 0%; aspect-ratio: 3/2; }
+    .ba-slider .ba-img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
     .ba-label, .ba-handle, .ba-range { display: none; }
-    .ba-ready .ba-label { display: block; position: absolute; top: 12px; padding: 4px 10px; background: rgba(29, 43, 46, 0.78); color: #fff; font-family: var(--fb); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; pointer-events: none; }
-    .ba-ready .ba-label-before { left: 12px; }
-    .ba-ready .ba-label-after { right: 12px; }
-    .ba-ready .ba-handle { display: block; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 6px rgba(0, 0, 0, 0.35); pointer-events: none; }
-    .ba-handle span { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); }
-    .ba-handle span::before, .ba-handle span::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; margin-top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
-    .ba-handle span::before { left: 9px; border-right: 7px solid var(--ink); }
-    .ba-handle span::after { right: 9px; border-left: 7px solid var(--ink); }
+    .ba-ready .ba-label { display: block; position: absolute; top: 12px; padding: 4px 10px; background: rgba(29,43,46,.78); color: #fff; font-family: var(--fb); font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; pointer-events: none; }
+    .ba-ready .ba-label-before { left: 12px; } .ba-ready .ba-label-after { right: 12px; }
+    .ba-ready .ba-handle { display: block; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 6px rgba(0,0,0,.35); pointer-events: none; }
+    .ba-handle span { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 8px rgba(0,0,0,.35); }
+    .ba-handle span::before, .ba-handle span::after { content: ""; position: absolute; top: 50%; margin-top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+    .ba-handle span::before { left: 9px; border-right: 7px solid var(--ink); } .ba-handle span::after { right: 9px; border-left: 7px solid var(--ink); }
     .ba-ready .ba-range { display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
     .ba-ready:has(.ba-range:focus-visible) .ba-handle span { outline: 2px solid var(--aqua); outline-offset: 2px; }
-    .service-right { padding-top: 4px; }
-    .service-body {
-      font-family: var(--fb); font-size: 15px; font-weight: 300;
-      line-height: 1.85; color: var(--mid); margin-bottom: 32px;
+    .js .reveal .service-media { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal .service-text > * { opacity: 0; transform: translateY(18px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.in .service-media, .js .reveal.in .service-text > * { opacity: 1; transform: none; }
+    .js .reveal.in .service-text > *:nth-child(1) { transition-delay: .10s; } .js .reveal.in .service-text > *:nth-child(2) { transition-delay: .18s; }
+    .js .reveal.in .service-text > *:nth-child(3) { transition-delay: .26s; } .js .reveal.in .service-text > *:nth-child(4) { transition-delay: .34s; }
+    .js .reveal.in .service-text > *:nth-child(5) { transition-delay: .42s; }
+    @media (max-width: 900px) {
+      .service-block, .service-block.flip { grid-template-columns: 1fr; gap: 52px; padding: 64px 24px 72px; }
+      .service-block.flip .service-media { order: 0; }
+      .frame::before, .flip .frame::before { transform: translate(10px,10px); }
+      .flip .chip { left: -1px; right: auto; }
     }
-    .service-delivery {
-      display: inline-flex; align-items: center; gap: 10px;
-      background: var(--dark); padding: 14px 20px;
-      border-left: 3px solid var(--aqua);
-    }
-    .service-delivery-label {
-      font-family: var(--fb); font-size: 10px; font-weight: 600;
-      letter-spacing: .18em; text-transform: uppercase; color: rgba(250,250,248,.4);
-    }
-    .service-delivery-value {
-      font-family: var(--fb); font-size: 13px; font-weight: 500;
-      letter-spacing: .04em; color: #FAFAF8;
-    }
-    .service-includes {
-      margin-top: 24px;
-      display: flex; flex-wrap: wrap; gap: 8px;
-    }
-    .service-more { display: inline-block; margin-top: 24px; font-family: var(--fb); font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: 3px; transition: color 0.25s, border-color 0.25s; }
-    .service-more:hover { color: var(--aqua); border-color: var(--aqua); }
-    .service-tag {
-      font-family: var(--fb); font-size: 10px; font-weight: 500;
-      letter-spacing: .12em; text-transform: uppercase;
-      color: var(--mid); border: 1px solid var(--lt);
-      padding: 6px 12px; background: var(--bgalt);
-    }
+    .frame picture { display: block; width: 100%; height: 100%; }
+    .service-block:nth-child(odd) { background: var(--bgalt); box-shadow: 0 0 0 100vmax var(--bgalt); }
 
     /* FAQ */
     #faq { background: var(--bg); padding: 100px 56px; border-top: 1px solid var(--lt); }
@@ -413,10 +367,6 @@
     /* RESPONSIVE */
     @media (max-width: 860px) {
       #page-banner { padding: 176px 24px 72px; }
-      .strip-inner { flex-wrap: wrap; } .svc-item { flex: 1 1 33%; min-width: 0; padding: 22px 6px; gap: 9px; border-bottom: 1px solid var(--lt); } .svc-item:first-child { border-left: none; } .svc-name { letter-spacing: .1em; text-align: center; }
-      #services-list { padding: 64px 24px; }
-      .service-block { grid-template-columns: 1fr; gap: 32px; padding: 52px 0; }
-      .service-left { padding-right: 0; }
       #cta-block { padding: 72px 24px; }
       footer { padding: 40px 24px; flex-direction: column; align-items: flex-start; }
       .footer-right { text-align: left; }
@@ -539,237 +489,88 @@
   <section id="page-banner">
     <p class="banner-eyebrow">What I Offer</p>
     <h1 class="banner-title">Real Estate Media Services in Baltimore and Central Maryland</h1>
-    <p class="banner-sub">Photography, video, drone, floor plans and 3D virtual tours for your listings.</p>
+    <p class="banner-sub">Photography, video, drone, floor plans, 3D virtual tours, twilight photography and virtual staging for your listings.</p>
   </section>
-
-  <!-- SERVICE STRIP -->
-  <div id="service-strip">
-    <div class="strip-inner">
-      <a href="/real-estate-photography-baltimore.html" class="svc-item">
-        <svg class="svc-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-          <circle cx="12" cy="13" r="4"/>
-        </svg>
-        <span class="svc-name">Photography</span>
-      </a>
-      <a href="/real-estate-video-baltimore.html" class="svc-item">
-        <svg class="svc-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="23 7 16 12 23 17 23 7"/>
-          <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
-        </svg>
-        <span class="svc-name">Video</span>
-      </a>
-      <a href="/real-estate-drone-photography-baltimore.html" class="svc-item">
-        <svg class="svc-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <ellipse cx="12" cy="10" rx="3.5" ry="2.5"/>
-          <line x1="8.5" y1="9" x2="4" y2="7"/><line x1="15.5" y1="9" x2="20" y2="7"/>
-          <path d="M2 6.5 Q4 5.5 6 6.5"/><path d="M2 7.5 Q4 8.5 6 7.5"/>
-          <path d="M18 6.5 Q20 5.5 22 6.5"/><path d="M18 7.5 Q20 8.5 22 7.5"/>
-          <line x1="9.5" y1="12" x2="8" y2="16"/><line x1="14.5" y1="12" x2="16" y2="16"/>
-          <line x1="7" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="17" y2="16"/>
-          <rect x="10.5" y="12.5" width="3" height="2.5" rx="0.5"/><circle cx="12" cy="13.75" r="0.7"/>
-        </svg>
-        <span class="svc-name">Drone</span>
-      </a>
-      <a href="/floor-plans-baltimore.html" class="svc-item">
-        <svg class="svc-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="2,4 2,20 15,20 15,16 20,16 20,4 2,4"/>
-          <line x1="11" y1="4" x2="11" y2="13"/>
-          <line x1="11" y1="10" x2="20" y2="10"/>
-          <line x1="5" y1="20" x2="8" y2="20"/>
-          <line x1="15" y1="13" x2="15" y2="16"/>
-        </svg>
-        <span class="svc-name">Floor Plans</span>
-      </a>
-      <a href="3d-virtual-tours-baltimore.html" class="svc-item">
-        <svg class="svc-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="12,2 20,7 20,17 12,22 4,17 4,7 12,2"/>
-          <line x1="12" y1="2" x2="12" y2="22"/>
-          <line x1="4" y1="7" x2="20" y2="7"/>
-        </svg>
-        <span class="svc-name">3D Tours</span>
-      </a>
-      <a href="twilight-real-estate-photos-baltimore.html" class="svc-item">
-        <svg class="svc-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
-        </svg>
-        <span class="svc-name">Twilight</span>
-      </a>
-      <a href="real-estate-virtual-staging-baltimore.html" class="svc-item">
-        <svg class="svc-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/>
-          <path d="M2 14a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v4H2z"/>
-          <line x1="5" y1="20" x2="5" y2="21"/><line x1="19" y1="20" x2="19" y2="21"/>
-        </svg>
-        <span class="svc-name">Virtual Staging</span>
-      </a>
-    </div>
-  </div>
 
   <!-- SERVICES LIST -->
   <section id="services-list">
-    <div class="services-list-inner">
-
-      <!-- Photography -->
-      <div class="service-block" id="photography">
-        <div class="service-left">
-          <span class="service-num">01</span>
+      <article class="service-block reveal" id="photography">
+        <div class="service-media"><div class="frame"><picture><source srcset="baltimore-real-estate-photography-rowhome-living-room-exposed-brick-tray-ceiling-800.webp" type="image/webp" /><img class="media-img" src="baltimore-real-estate-photography-rowhome-living-room-exposed-brick-tray-ceiling-800.jpg" alt="Living room with exposed brick and a tray ceiling in a Baltimore rowhome, real estate photography" width="800" height="534" loading="lazy" /></picture><div class="chip"><span class="chip-l">Delivered</span><span class="chip-v">Within 24 hours</span></div></div></div>
+        <div class="service-text">
           <h2 class="service-title"><a href="real-estate-photography-baltimore.html">Real Estate Photography</a></h2>
           <p class="service-tagline">Show the whole home, room by room.</p>
-          <picture><source srcset="baltimore-real-estate-photography-rowhome-living-room-exposed-brick-tray-ceiling-800.webp" type="image/webp" /><img class="service-photo" src="baltimore-real-estate-photography-rowhome-living-room-exposed-brick-tray-ceiling-800.jpg" alt="Living room with exposed brick and a tray ceiling in a Baltimore rowhome, real estate photography" width="800" height="534" loading="lazy" /></picture>
-        </div>
-        <div class="service-right">
           <p class="service-body">Listing photography shows buyers the size, layout and light of the home. Images are color-corrected and delivered MLS-ready, with no blown-out windows and no flat, gray rooms.</p>
-          <div class="service-delivery">
-            <span class="service-delivery-label">Delivered</span>
-            <span class="service-delivery-value">Within 24 hours</span>
-          </div>
-          <div class="service-includes">
-            <span class="service-tag">Color-corrected</span>
-            <span class="service-tag">MLS-ready</span>
-            <span class="service-tag">Full resolution</span>
-            <span class="service-tag">Web-optimized</span>
-          </div>
+          <ul class="service-tags"><li>Color-corrected</li><li>MLS-ready</li><li>Full resolution</li><li>Web-optimized</li></ul>
+          <a class="service-more" href="real-estate-photography-baltimore.html">View details<span aria-hidden="true"> &rarr;</span></a>
         </div>
-      </div>
-
-      <!-- Video Tours -->
-      <div class="service-block" id="video">
-        <div class="service-left">
-          <span class="service-num">02</span>
+      </article>
+      <article class="service-block flip reveal" id="video">
+        <div class="service-media"><div class="frame"><picture><source srcset="baltimore-real-estate-video-vertical-reel-phone-on-wood-desk-800.webp" type="image/webp" /><img class="media-img" src="baltimore-real-estate-video-vertical-reel-phone-on-wood-desk-800.jpg" alt="Vertical real estate video reel playing on a phone resting on a wood desk" width="800" height="435" loading="lazy" /></picture><div class="chip"><span class="chip-l">Delivered</span><span class="chip-v">Within 48 hours</span></div></div></div>
+        <div class="service-text">
           <h2 class="service-title"><a href="real-estate-video-baltimore.html">Real Estate Video</a></h2>
           <p class="service-tagline">Give buyers a feel for the property before they ever walk through the door.</p>
-          <picture><source srcset="baltimore-real-estate-video-vertical-reel-phone-on-wood-desk-800.webp" type="image/webp" /><img class="service-photo" src="baltimore-real-estate-video-vertical-reel-phone-on-wood-desk-800.jpg" alt="Vertical real estate video reel playing on a phone resting on a wood desk" width="800" height="435" loading="lazy" /></picture>
-        </div>
-        <div class="service-right">
           <p class="service-body">Video adds movement, pacing and a sense of how the spaces connect. I make short vertical reels for social media and slower cinematic walkthroughs for YouTube and your website, with stabilized footage and licensed music, and either one can put you on camera.</p>
-          <div class="service-delivery">
-            <span class="service-delivery-label">Delivered</span>
-            <span class="service-delivery-value">Within 48 hours</span>
-          </div>
-          <div class="service-includes">
-            <span class="service-tag">Vertical reels</span>
-            <span class="service-tag">Cinematic walkthroughs</span>
-            <span class="service-tag">Licensed music</span>
-            <span class="service-tag">Stabilized</span>
-          </div>
+          <ul class="service-tags"><li>Vertical reels</li><li>Cinematic walkthroughs</li><li>Licensed music</li><li>Stabilized</li></ul>
+          <a class="service-more" href="real-estate-video-baltimore.html">View details<span aria-hidden="true"> &rarr;</span></a>
         </div>
-      </div>
-
-      <!-- Drone -->
-      <div class="service-block" id="drone">
-        <div class="service-left">
-          <span class="service-num">03</span>
+      </article>
+      <article class="service-block reveal" id="drone">
+        <div class="service-media"><div class="frame"><picture><source srcset="baltimore-real-estate-drone-photography-home-with-pool-wooded-lot-800.webp" type="image/webp" /><img class="media-img" src="baltimore-real-estate-drone-photography-home-with-pool-wooded-lot-800.jpg" alt="Aerial drone photo of a home with a pool on a wooded lot, real estate drone photography" width="800" height="450" loading="lazy" /></picture><div class="chip"><span class="chip-l">Delivered</span><span class="chip-v">Within 48 hours</span></div></div></div>
+        <div class="service-text">
           <h2 class="service-title"><a href="real-estate-drone-photography-baltimore.html">Drone Photography</a></h2>
           <p class="service-tagline">Show the lot, the location and the surroundings in one shot.</p>
-          <picture><source srcset="baltimore-real-estate-drone-photography-home-with-pool-wooded-lot-800.webp" type="image/webp" /><img class="service-photo" src="baltimore-real-estate-drone-photography-home-with-pool-wooded-lot-800.jpg" alt="Aerial drone photo of a home with a pool on a wooded lot, real estate drone photography" width="800" height="450" loading="lazy" /></picture>
-        </div>
-        <div class="service-right">
           <p class="service-body">Drone photography and video from an FAA Part 107 certified pilot show the lot, the neighborhood and the distance to water, parks and major roads. They work best for larger properties, waterfront listings, corner lots and any home where the outdoor space or location adds value. Weather and restricted airspace can affect flights on the day of the shoot. Aerial images are delivered with the rest of your media package.</p>
-          <div class="service-delivery">
-            <span class="service-delivery-label">Delivered</span>
-            <span class="service-delivery-value">Within 48 hours</span>
-          </div>
-          <div class="service-includes">
-            <span class="service-tag">FAA Part 107 certified</span>
-            <span class="service-tag">Photo + video</span>
-            <span class="service-tag">Color-corrected</span>
-            <span class="service-tag">MLS-ready</span>
-          </div>
+          <ul class="service-tags"><li>FAA Part 107 certified</li><li>Photo + video</li><li>Color-corrected</li><li>MLS-ready</li></ul>
+          <a class="service-more" href="real-estate-drone-photography-baltimore.html">View details<span aria-hidden="true"> &rarr;</span></a>
         </div>
-      </div>
-
-      <!-- Floor Plans -->
-      <div class="service-block" id="floor-plans">
-        <div class="service-left">
-          <span class="service-num">04</span>
+      </article>
+      <article class="service-block flip reveal" id="floor-plans">
+        <div class="service-media"><div class="frame"><picture><source srcset="baltimore-real-estate-floor-plan-single-level-home-garage-800.webp" type="image/webp" /><img class="media-img contain" src="baltimore-real-estate-floor-plan-single-level-home-garage-800.jpg" alt="2D floor plan of a single-level home with a garage, with room dimensions" width="800" height="600" loading="lazy" /></picture><div class="chip"><span class="chip-l">Delivered</span><span class="chip-v">Within 48 hours</span></div></div></div>
+        <div class="service-text">
           <h2 class="service-title"><a href="floor-plans-baltimore.html">Floor Plans</a></h2>
           <p class="service-tagline">Buyers want to understand the layout before they visit.</p>
-          <picture><source srcset="baltimore-real-estate-floor-plan-single-level-home-garage-800.webp" type="image/webp" /><img class="service-photo" src="baltimore-real-estate-floor-plan-single-level-home-garage-800.jpg" alt="2D floor plan of a single-level home with a garage, with room dimensions" width="800" height="600" loading="lazy" /></picture>
-        </div>
-        <div class="service-right">
           <p class="service-body">A floor plan shows where rooms connect, how traffic flows and whether the layout works. Every room is labeled with its dimensions. Available on its own or with any media package. Formatted for the MLS and digital marketing.</p>
-          <div class="service-delivery">
-            <span class="service-delivery-label">Delivered</span>
-            <span class="service-delivery-value">Within 48 hours</span>
-          </div>
-          <div class="service-includes">
-            <span class="service-tag">Dimensioned</span>
-            <span class="service-tag">MLS-formatted</span>
-            <span class="service-tag">Digital-ready</span>
-          </div>
+          <ul class="service-tags"><li>Dimensioned</li><li>MLS-formatted</li><li>Digital-ready</li></ul>
+          <a class="service-more" href="floor-plans-baltimore.html">View details<span aria-hidden="true"> &rarr;</span></a>
         </div>
-      </div>
-
-      <!-- 3D Tours -->
-      <div class="service-block" id="3d-tours">
-        <div class="service-left">
-          <span class="service-num">05</span>
+      </article>
+      <article class="service-block reveal" id="3d-tours">
+        <div class="service-media"><div class="frame"><picture><source srcset="baltimore-real-estate-3d-tour-open-stair-living-room-800.webp" type="image/webp" /><img class="media-img" src="baltimore-real-estate-3d-tour-open-stair-living-room-800.jpg" alt="3D tour view of an open staircase and living room in a Baltimore home, with room labels for navigating" width="800" height="455" loading="lazy" /></picture><div class="chip"><span class="chip-l">Delivered</span><span class="chip-v">Within 48 hours</span></div></div></div>
+        <div class="service-text">
           <h2 class="service-title"><a href="3d-virtual-tours-baltimore.html">3D and 360 Tours</a></h2>
           <p class="service-tagline">Let buyers explore on their own schedule, from anywhere.</p>
-          <picture><source srcset="baltimore-real-estate-3d-tour-open-stair-living-room-800.webp" type="image/webp" /><img class="service-photo" src="baltimore-real-estate-3d-tour-open-stair-living-room-800.jpg" alt="3D tour view of an open staircase and living room in a Baltimore home, with room labels for navigating" width="800" height="455" loading="lazy" /></picture>
-        </div>
-        <div class="service-right">
           <p class="service-body">A Zillow 3D Home tour, also called a 360 tour, lets buyers look around every room and move through a property at their own pace, from any device at any hour. Out-of-area buyers can see the home before they travel, and anyone can tour it outside open house hours.</p>
-          <div class="service-delivery">
-            <span class="service-delivery-label">Delivered</span>
-            <span class="service-delivery-value">Within 48 hours</span>
-          </div>
-          <div class="service-includes">
-            <span class="service-tag">Interactive</span>
-            <span class="service-tag">Any device</span>
-            <span class="service-tag">Shareable link</span>
-            <span class="service-tag">MLS-embeddable</span>
-          </div>
+          <ul class="service-tags"><li>Interactive</li><li>Any device</li><li>Shareable link</li><li>MLS-embeddable</li></ul>
+          <a class="service-more" href="3d-virtual-tours-baltimore.html">View details<span aria-hidden="true"> &rarr;</span></a>
         </div>
-      </div>
-
-
-      <!-- Twilight -->
-      <div class="service-block" id="twilight">
-        <div class="service-left">
-          <span class="service-num">06</span>
+      </article>
+      <article class="service-block flip reveal" id="twilight">
+        <div class="service-media"><div class="frame"><picture><source srcset="baltimore-real-estate-twilight-photo-victorian-home-wraparound-porch-800.webp" type="image/webp" /><img class="media-img" src="baltimore-real-estate-twilight-photo-victorian-home-wraparound-porch-800.jpg" alt="Twilight real estate photo of a Victorian home with a wraparound porch and glowing windows under a purple and orange sky" width="800" height="533" loading="lazy" /></picture></div></div>
+        <div class="service-text">
           <h2 class="service-title"><a href="twilight-real-estate-photos-baltimore.html">Twilight Photos</a></h2>
           <p class="service-tagline">A warm lead image for the front of the house.</p>
-        </div>
-        <div class="service-right">
           <p class="service-body">A virtual twilight edit turns your daytime exterior photo into an evening scene, with a golden-hour sky and a warm glow in the windows. It gives your listing a strong lead image.</p>
-          <div class="service-includes">
-            <span class="service-tag">Golden-hour sky</span>
-            <span class="service-tag">Warm window glow</span>
-            <span class="service-tag">Edited daytime shot</span>
-            <span class="service-tag">Add-on</span>
-          </div>
+          <ul class="service-tags"><li>Golden-hour sky</li><li>Warm window glow</li><li>Edited daytime shot</li><li>Add-on</li></ul>
+          <a class="service-more" href="twilight-real-estate-photos-baltimore.html">View details<span aria-hidden="true"> &rarr;</span></a>
         </div>
-      </div>
-
-      <!-- Virtual Staging -->
-      <div class="service-block" id="virtual-staging">
-        <div class="service-left">
-          <span class="service-num">07</span>
-          <h2 class="service-title"><a href="real-estate-virtual-staging-baltimore.html">Virtual Staging</a></h2>
-          <p class="service-tagline">Help buyers picture an empty room.</p>
-          <div class="ba-slider" data-ba>
+      </article>
+      <article class="service-block reveal" id="virtual-staging">
+        <div class="service-media"><div class="frame"><div class="ba-slider" data-ba>
             <picture><source srcset="baltimore-virtual-staging-finished-basement-bedroom-800.webp" type="image/webp" /><img class="ba-img" src="baltimore-virtual-staging-finished-basement-bedroom-800.jpg" alt="Virtually staged basement bedroom with a bed, bench, dresser and olive tree, real estate virtual staging" width="800" height="537" loading="lazy" /></picture>
             <div class="ba-before"><picture><source srcset="baltimore-virtual-staging-empty-basement-bedroom-before-800.webp" type="image/webp" /><img class="ba-img" src="baltimore-virtual-staging-empty-basement-bedroom-before-800.jpg" alt="The same basement bedroom empty before virtual staging, with gray carpet and a framed canvas on the wall" width="800" height="534" loading="lazy" /></picture></div>
             <span class="ba-label ba-label-before">Before</span>
             <span class="ba-label ba-label-after">After</span>
             <div class="ba-handle" aria-hidden="true"><span></span></div>
-            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the empty room with the virtually staged room" />
-          </div>
-        </div>
-        <div class="service-right">
+            <input class="ba-range" type="range" min="0" max="100" value="32" aria-label="Drag to compare the empty room with the virtually staged room" />
+          </div></div></div>
+        <div class="service-text">
+          <h2 class="service-title"><a href="real-estate-virtual-staging-baltimore.html">Virtual Staging</a></h2>
+          <p class="service-tagline">Help buyers picture an empty room.</p>
           <p class="service-body">Virtual Staging adds furniture to photos of vacant rooms, chosen and sized to fit each room, so buyers can picture how the space could be used.</p>
-          <div class="service-includes">
-            <span class="service-tag">Vacant rooms</span>
-            <span class="service-tag">Sized to the room</span>
-            <span class="service-tag">Rooms you choose</span>
-            <span class="service-tag">Add-on</span>
-          </div>
+          <ul class="service-tags"><li>Vacant rooms</li><li>Sized to the room</li><li>Rooms you choose</li><li>Add-on</li></ul>
+          <a class="service-more" href="real-estate-virtual-staging-baltimore.html">View details<span aria-hidden="true"> &rarr;</span></a>
         </div>
-      </div>
-
-    </div>
+      </article>
   </section>
 
   <!-- CTA BLOCK -->
@@ -868,13 +669,23 @@
     });
   </script>
   <script>
-    document.querySelectorAll('[data-ba]').forEach(function(box) {
-      var range = box.querySelector('.ba-range');
-      function set() { box.style.setProperty('--pos', range.value + '%'); }
-      range.addEventListener('input', set);
+    document.documentElement.classList.add('js');
+    document.querySelectorAll('[data-ba]').forEach(function (box) {
+      var r = box.querySelector('.ba-range');
+      function set() { box.style.setProperty('--pos', r.value + '%'); }
+      r.addEventListener('input', set);
       box.classList.add('ba-ready');
       set();
     });
+    var els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.18 });
+      els.forEach(function (el) { io.observe(el); });
+    } else {
+      els.forEach(function (el) { el.classList.add('in'); });
+    }
   </script>
 </body>
 </html>
