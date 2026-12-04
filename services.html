@@ -287,6 +287,21 @@
     }
 
     .service-photo { display: block; width: 100%; height: auto; margin-top: 28px; }
+    .ba-slider { position: relative; margin-top: 28px; aspect-ratio: 800 / 537; overflow: hidden; --pos: 0%; }
+    .ba-slider picture, .ba-slider .ba-img { display: block; width: 100%; height: 100%; }
+    .ba-slider .ba-img { object-fit: cover; }
+    .ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+    .ba-label, .ba-handle, .ba-range { display: none; }
+    .ba-ready .ba-label { display: block; position: absolute; top: 12px; padding: 4px 10px; background: rgba(29, 43, 46, 0.78); color: #fff; font-family: var(--fb); font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; pointer-events: none; }
+    .ba-ready .ba-label-before { left: 12px; }
+    .ba-ready .ba-label-after { right: 12px; }
+    .ba-ready .ba-handle { display: block; position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 6px rgba(0, 0, 0, 0.35); pointer-events: none; }
+    .ba-handle span { position: absolute; top: 50%; left: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 8px rgba(0, 0, 0, 0.35); }
+    .ba-handle span::before, .ba-handle span::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; margin-top: -5px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+    .ba-handle span::before { left: 9px; border-right: 7px solid var(--ink); }
+    .ba-handle span::after { right: 9px; border-left: 7px solid var(--ink); }
+    .ba-ready .ba-range { display: block; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+    .ba-ready:has(.ba-range:focus-visible) .ba-handle span { outline: 2px solid var(--aqua); outline-offset: 2px; }
     .service-right { padding-top: 4px; }
     .service-body {
       font-family: var(--fb); font-size: 15px; font-weight: 300;
@@ -734,6 +749,14 @@
           <span class="service-num">07</span>
           <h2 class="service-title"><a href="real-estate-virtual-staging-baltimore.html">Virtual Staging</a></h2>
           <p class="service-tagline">Help buyers picture an empty room.</p>
+          <div class="ba-slider" data-ba>
+            <picture><source srcset="baltimore-virtual-staging-finished-basement-bedroom-800.webp" type="image/webp" /><img class="ba-img" src="baltimore-virtual-staging-finished-basement-bedroom-800.jpg" alt="Virtually staged basement bedroom with a bed, bench, dresser and olive tree, real estate virtual staging" width="800" height="537" loading="lazy" /></picture>
+            <div class="ba-before"><picture><source srcset="baltimore-virtual-staging-empty-basement-bedroom-before-800.webp" type="image/webp" /><img class="ba-img" src="baltimore-virtual-staging-empty-basement-bedroom-before-800.jpg" alt="The same basement bedroom empty before virtual staging, with gray carpet and a framed canvas on the wall" width="800" height="534" loading="lazy" /></picture></div>
+            <span class="ba-label ba-label-before">Before</span>
+            <span class="ba-label ba-label-after">After</span>
+            <div class="ba-handle" aria-hidden="true"><span></span></div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Drag to compare the empty room with the virtually staged room" />
+          </div>
         </div>
         <div class="service-right">
           <p class="service-body">Virtual Staging adds furniture to photos of vacant rooms, chosen and sized to fit each room, so buyers can picture how the space could be used.</p>
@@ -842,6 +865,15 @@
         mobileNav.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
       });
+    });
+  </script>
+  <script>
+    document.querySelectorAll('[data-ba]').forEach(function(box) {
+      var range = box.querySelector('.ba-range');
+      function set() { box.style.setProperty('--pos', range.value + '%'); }
+      range.addEventListener('input', set);
+      box.classList.add('ba-ready');
+      set();
     });
   </script>
 </body>
